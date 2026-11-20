@@ -1,0 +1,124 @@
+/* ===== Màu sắc dùng biến để đổi sáng/tối dễ dàng ===== */
+:root {
+  --nen: #f3f4f8;
+  --the: #ffffff;
+  --chu: #1f2430;
+  --chu-phu: #6b7280;
+  --vien: #d9dce5;
+  --chinh: #3b5bdb;
+  --chinh-chu: #ffffff;
+  --nguy-hiem: #d6336c;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --nen: #14161c; --the: #1e222b; --chu: #e8eaf0;
+    --chu-phu: #9aa1b0; --vien: #343a48; --chinh: #6c8cff;
+    --chinh-chu: #101320; --nguy-hiem: #ff6b9a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --nen: #14161c; --the: #1e222b; --chu: #e8eaf0;
+  --chu-phu: #9aa1b0; --vien: #343a48; --chinh: #6c8cff;
+  --chinh-chu: #101320; --nguy-hiem: #ff6b9a;
+  color-scheme: dark;
+}
+
+/* ===== BOX MODEL: margin, border, padding, width ===== */
+* { box-sizing: border-box; } /* width gồm cả padding + border, dễ tính toán */
+
+body {
+  margin: 0;
+  background: var(--nen);
+  color: var(--chu);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* FLEXBOX: căn khung todo vào giữa trang */
+  display: flex;
+  justify-content: center;
+  align-items: center;       /* căn giữa theo chiều dọc */
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+
+.todo {
+  width: 100%;
+  max-width: 480px;          /* giới hạn bề ngang */
+  background: var(--the);
+  border: 1px solid var(--vien);
+  border-radius: 12px;
+  padding: 24px;             /* khoảng cách từ viền vào nội dung */
+}
+
+h1 { margin: 0 0 16px; font-size: 24px; }
+
+/* ===== FORM NHẬP VIỆC: flexbox xếp ngang ô nhập + nút ===== */
+.form-nhap {
+  display: flex;
+  gap: 8px;                  /* khoảng cách giữa các phần tử con */
+  margin-bottom: 16px;
+}
+.form-nhap input {
+  flex: 1;                   /* ô nhập chiếm hết chỗ còn lại */
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--vien);
+  border-radius: 8px;
+  background: var(--nen);
+  color: var(--chu);
+  font-size: 16px;
+}
+.form-nhap input:focus { outline: 2px solid var(--chinh); outline-offset: 1px; }
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--vien);
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: var(--the);
+  color: var(--chu);
+  font-size: 14px;
+}
+button.chinh { background: var(--chinh); color: var(--chinh-chu); border-color: var(--chinh); font-weight: 600; }
+button.dang-chon { border-color: var(--chinh); color: var(--chinh); font-weight: 600; }
+
+.thong-bao { min-height: 20px; margin: -8px 0 8px; font-size: 13px; color: var(--nguy-hiem); }
+
+/* ===== BỘ LỌC ===== */
+.bo-loc { display: flex; gap: 8px; margin-bottom: 12px; }
+.bo-loc button { padding: 6px 12px; }
+
+/* ===== DANH SÁCH VIỆC: flexbox dạng cột ===== */
+.danh-sach {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.viec {
+  display: flex;
+  align-items: center;       /* căn giữa theo chiều dọc */
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--vien);
+  border-radius: 8px;
+}
+.viec .ten { flex: 1; word-break: break-word; }   /* tên việc chiếm phần còn lại */
+.viec.xong .ten { text-decoration: line-through; color: var(--chu-phu); }
+.viec button { padding: 4px 10px; font-size: 13px; }
+.viec .xoa { color: var(--nguy-hiem); }
+
+.trong { text-align: center; color: var(--chu-phu); padding: 16px 0; }
+.dem { margin-top: 12px; font-size: 13px; color: var(--chu-phu); }
+
+.viec input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--chinh);
+}

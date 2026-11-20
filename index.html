@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Todo List</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="todo">
+    <h1>Todo List</h1>
+
+    <!-- Form nhập việc -->
+    <form id="form-nhap" class="form-nhap">
+      <input id="o-nhap" type="text" autocomplete="off" placeholder="Nhập việc cần làm..." aria-label="Tên việc">
+      <button id="nut-them" class="chinh" type="button">Thêm</button>
+    </form>
+    <div id="thong-bao" class="thong-bao" role="alert"></div>
+
+    <!-- Bộ lọc -->
+    <div class="bo-loc">
+      <button id="loc-tatca" type="button" class="dang-chon">Tất cả</button>
+      <button id="loc-chuaxong" type="button">Chưa xong</button>
+    </div>
+
+    <!-- Danh sách việc -->
+    <ul id="danh-sach" class="danh-sach"></ul>
+    <div id="dem" class="dem"></div>
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>
