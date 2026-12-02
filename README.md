@@ -29,7 +29,9 @@ Demo: [https://tuanvu3010.github.io/TODO-LIST-final/](https://tuanvu3010.github.
 ---
 
 3. Cách chạy dự án
-   Dùng trực tiếp Online bằng cách truy cập vào: [https://tuanvu3010.github.io/TODO-LIST-final/](https://tuanvu3010.github.io/TODO-LIST-final/)
+   Dùng trực tiếp Online bằng cách truy cập vào:
+
+   [https://tuanvu3010.github.io/TODO-LIST-final/](https://tuanvu3010.github.io/TODO-LIST-final/)
 
 ---
 
